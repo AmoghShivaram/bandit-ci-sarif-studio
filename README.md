@@ -23,7 +23,50 @@ Exit codes: `0` gate passed, `1` gate failed, `2` the scan could not run (bad pa
 The repository's CI runs this on `tests/fixtures/vulnerable.py`, which calls a shell with user input:
 
 ```
-EXAMPLE_OUTPUT_PLACEHOLDER
+LOW    B404 blacklist ./tests/fixtures/vulnerable.py:1
+HIGH   B602 subprocess_popen_with_shell_equals_true ./tests/fixtures/vulnerable.py:6
+gate: FAILED (1 HIGH, 0 MEDIUM, 1 LOW, allowed HIGH: 0)
+gate: PASSED (0 HIGH, 0 MEDIUM, 0 LOW, allowed HIGH: 0)
+{
+    "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+    "version": "2.1.0",
+    "runs": [
+        {
+            "tool": {
+                "driver": {
+                    "name": "bandit-ci-sarif-studio",
+                    "version": "0.1.0",
+                    "rules": [
+                        {
+                            "id": "B404",
+                            "name": "blacklist",
+                            "shortDescription": {
+                                "text": "blacklist"
+                            }
+                        },
+                        {
+                            "id": "B602",
+                            "name": "subprocess_popen_with_shell_equals_true",
+                            "shortDescription": {
+                                "text": "subprocess_popen_with_shell_equals_true"
+                            }
+                        }
+                    ]
+                }
+            },
+            "results": [
+                {
+                    "ruleId": "B404",
+                    "level": "note",
+                    "message": {
+                        "text": "Consider possible security implications associated with the subprocess module."
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uri": "./tests/fixtures/vulnerable.py"
+                                },
 ```
 
 ## Limits
